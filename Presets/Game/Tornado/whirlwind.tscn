@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bvpwm0lsgbwwq"]
+
+[ext_resource type="Script" path="res://Scripts/tornado/WhirlwindEmitter.cs" id="1_urmyf"]
+[ext_resource type="PackedScene" uid="uid://d1tcbpu2k0uh5" path="res://Presets/Game/droplet.tscn" id="2_4ejw6"]
+
+[node name="WhirlwindEmitter" type="Node3D" unique_id=1384186168]
+script = ExtResource("1_urmyf")
+DropletScene = ExtResource("2_4ejw6")

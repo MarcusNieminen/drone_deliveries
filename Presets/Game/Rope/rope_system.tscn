@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://tvgjgqj3u4wx"]
+
+[ext_resource type="Script" uid="uid://c7kti2g054y17" path="res://Scripts/Rope/RopeSystem.cs" id="1_flyqe"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_0i0xc"]
+radius = 0.03
+height = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0i0xc"]
+radius = 0.1
+
+[node name="RopeSystem" type="Node3D" unique_id=470500029]
+script = ExtResource("1_flyqe")
+
+[node name="Vertex_0" type="RigidBody3D" parent="." unique_id=983632590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Vertex_0" unique_id=681452619]
+mesh = SubResource("SphereMesh_0i0xc")
+
+[node name="Vertex_1" type="RigidBody3D" parent="." unique_id=972439171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+mass = 5.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_1" unique_id=877932590]
+shape = SubResource("SphereShape3D_0i0xc")
+
+[node name="Vertex_2" type="RigidBody3D" parent="." unique_id=1641245279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+mass = 5.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_2" unique_id=63706936]
+shape = SubResource("SphereShape3D_0i0xc")
+
+[node name="Vertex_3" type="RigidBody3D" parent="." unique_id=326202563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+mass = 5.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_3" unique_id=714254854]
+transform = Transform3D(0.9987731, -0.04173747, 0.026652198, 0.042338904, 0.99885184, -0.022415107, -0.025686052, 0.023516027, 0.99939346, 0, 0, 0)
+shape = SubResource("SphereShape3D_0i0xc")
+
+[node name="Vertex_4" type="RigidBody3D" parent="." unique_id=332128620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+mass = 5.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_4" unique_id=283650295]
+shape = SubResource("SphereShape3D_0i0xc")
+
+[node name="Vertex_5" type="RigidBody3D" parent="." unique_id=1524876306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 4, 0)
+mass = 5.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_5" unique_id=1705907649]
+shape = SubResource("SphereShape3D_0i0xc")
+
+[node name="Vertex_6" type="RigidBody3D" parent="." unique_id=501608641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mass = 5.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_6" unique_id=1714005506]
+shape = SubResource("SphereShape3D_0i0xc")
+
+[node name="Vertex_7" type="RigidBody3D" parent="." unique_id=612434335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mass = 5.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_7" unique_id=1125116071]
+shape = SubResource("SphereShape3D_0i0xc")
+
+[node name="Vertex_8" type="RigidBody3D" parent="." unique_id=624185391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mass = 5.0
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_8" unique_id=1599967139]
+shape = SubResource("SphereShape3D_0i0xc")
+
+[node name="Vertex_9" type="RigidBody3D" parent="." unique_id=1155007607]
+linear_damp = 2.0
+angular_damp = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_9" unique_id=1581672446]
+shape = SubResource("SphereShape3D_0i0xc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Vertex_9" unique_id=1206553439]
+mesh = SubResource("SphereMesh_0i0xc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1981877070]
+
+[node name="CurrentForceLabel" type="Label" parent="CanvasLayer" unique_id=64874414]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 32
+
+[node name="MaxAllowedLabel" type="Label" parent="CanvasLayer" unique_id=826630816]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 60.0
+offset_bottom = 83.0
+theme_override_font_sizes/font_size = 32

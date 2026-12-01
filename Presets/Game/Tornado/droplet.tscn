@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d1tcbpu2k0uh5"]
+
+[ext_resource type="Script" path="res://Scripts/tornado/Droplet.cs" id="1_wcuhj"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_0i0xc"]
+radius = 0.05
+height = 0.1
+
+[node name="Droplet" type="RigidBody3D" unique_id=2083981605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8844235, 0)
+script = ExtResource("1_wcuhj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1502388482]
+mesh = SubResource("SphereMesh_0i0xc")
