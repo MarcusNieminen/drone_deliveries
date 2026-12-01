@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="WaterProfile" format=3 uid="uid://cywcy1qqiharx"]
+
+[ext_resource type="Script" uid="uid://6iwn0y1d8cvv" path="res://Scripts/Game/Settings/WaterProfile.cs" id="1_quxsx"]
+
+[resource]
+script = ExtResource("1_quxsx")
+metadata/_custom_type_script = "uid://6iwn0y1d8cvv"

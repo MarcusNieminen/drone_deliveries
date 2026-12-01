@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="WaterQualityPreset" format=3 uid="uid://b2hc5x03iijga"]
+
+[ext_resource type="Script" uid="uid://v3xs2mmhio11" path="res://Scripts/Game/Settings/WaterQualityPreset.cs" id="1_ifkwh"]
+
+[resource]
+script = ExtResource("1_ifkwh")
+metadata/_custom_type_script = "uid://v3xs2mmhio11"

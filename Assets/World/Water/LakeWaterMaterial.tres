@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ycy1gottu3fy"]
+
+[ext_resource type="Shader" uid="uid://c5p4q1dm67cv2" path="res://Assets/World/Water/Water.gdshader" id="1_2ww70"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2ww70")
+shader_parameter/water_color = Color(0.025, 0.22, 0.3, 1)
+shader_parameter/crest_color = Color(0.12, 0.42, 0.48, 1)
+shader_parameter/crest_strength = 0.18
+shader_parameter/main_amplitude = 0.12
+shader_parameter/main_frequency = 0.08
+shader_parameter/main_wavelength = 16.0
+shader_parameter/main_direction = Vector2(1, 0)
+shader_parameter/secondary_amplitude = 0.06
+shader_parameter/secondary_frequency = 0.14
+shader_parameter/secondary_wavelength = 10.0
+shader_parameter/secondary_direction = Vector2(0.4, 1)
+shader_parameter/small_amplitude = 0.025
+shader_parameter/small_frequency = 0.22
+shader_parameter/small_wavelength = 6.0
+shader_parameter/small_direction = Vector2(-1, 0.6)

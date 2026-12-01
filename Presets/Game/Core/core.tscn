@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://7ynvxqr23ms2"]
+
+[ext_resource type="Script" uid="uid://vshnpfkphnun" path="res://Scripts/Game/Core/GameManager.cs" id="1_2357w"]
+
+[node name="Core" type="Node" unique_id=776091854]
+
+[node name="Managers" type="Node" parent="." unique_id=750317037]
+
+[node name="GameManager" type="Node" parent="Managers" unique_id=2074437295]
+script = ExtResource("1_2357w")
