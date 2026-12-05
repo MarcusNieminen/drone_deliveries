@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://tvgjgqj3u4wx"]
 
 [ext_resource type="Script" uid="uid://c7kti2g054y17" path="res://Scripts/Rope/RopeSystem.cs" id="1_flyqe"]
+[ext_resource type="Script" uid="uid://cbv5o8xg3r4fo" path="res://Scripts/Rope/Magnet.cs" id="2_pjnml"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_0i0xc"]
 radius = 0.03
@@ -8,6 +9,9 @@ height = 0.06
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0i0xc"]
 radius = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cjm1f"]
+radius = 0.7
 
 [node name="RopeSystem" type="Node3D" unique_id=470500029]
 script = ExtResource("1_flyqe")
@@ -102,6 +106,13 @@ shape = SubResource("SphereShape3D_0i0xc")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Vertex_9" unique_id=1206553439]
 mesh = SubResource("SphereMesh_0i0xc")
+
+[node name="Magnet" type="Area3D" parent="Vertex_9" unique_id=719519340]
+collision_mask = 2
+script = ExtResource("2_pjnml")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_9/Magnet" unique_id=1542333715]
+shape = SubResource("SphereShape3D_cjm1f")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1981877070]
 

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://clteemwlncjd7"]
+
+[ext_resource type="Script" uid="uid://dvia0wk0d215e" path="res://Scripts/Crate/Crate.cs" id="1_fbp6e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0i0xc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0i0xc"]
+
+[node name="Crate" type="RigidBody3D" unique_id=1419091476]
+collision_layer = 2
+script = ExtResource("1_fbp6e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1118960291]
+shape = SubResource("BoxShape3D_0i0xc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1784926807]
+mesh = SubResource("BoxMesh_0i0xc")
