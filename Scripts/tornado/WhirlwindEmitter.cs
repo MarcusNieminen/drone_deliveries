@@ -22,14 +22,17 @@ public partial class WhirlwindEmitter : Node3D
 	[ExportGroup("Size Scaling")]
 	[Export] public float BaselineRadius = 15f;
 
+	[ExportGroup("Water Surface")]
+	[Export] public float WaterLevel = -1.01f;
+
 	[ExportGroup("Wandering")]
+	[Export] public bool EnableWandering = false;
 	[Export] public float MinMoveSpeed = 0.5f;
 	[Export] public float MaxMoveSpeed = 4f;
 	[Export] public float MinStepDistance = 20f;
 	[Export] public float MaxStepDistance = 80f;
 	[Export] public float WaypointChangeInterval = 6f;
-	[Export] public bool SnapToTerrain = true;
-	[Export] public bool UseMapBounds = false;
+	[Export] public bool UseMapBounds = true;
 	[Export] public Vector2 MapBoundsMin = new Vector2(-500f, -500f);
 	[Export] public Vector2 MapBoundsMax = new Vector2(500f, 500f);
 
@@ -49,6 +52,8 @@ public partial class WhirlwindEmitter : Node3D
 
 	public override void _Ready()
 	{
+		GlobalPosition = new Vector3(GlobalPosition.X, WaterLevel, GlobalPosition.Z);
+
 		_targetPosition = GlobalPosition;
 		_currentMoveSpeed = MinMoveSpeed;
 
@@ -82,7 +87,9 @@ public partial class WhirlwindEmitter : Node3D
 	{
 		float dt = (float)delta;
 
-		UpdateWandering(dt);
+		if (EnableWandering)
+			UpdateWandering(dt);
+
 		UpdateEmission(dt);
 		UpdateAffectedBodies();
 	}
@@ -117,24 +124,7 @@ public partial class WhirlwindEmitter : Node3D
 			GlobalPosition += move;
 		}
 
-		if (SnapToTerrain)
-			SnapToSurface();
-	}
-
-	private void SnapToSurface()
-	{
-		var spaceState = GetWorld3D().DirectSpaceState;
-		Vector3 from = GlobalPosition + Vector3.Up * 50f;
-		Vector3 to = GlobalPosition + Vector3.Down * 50f;
-
-		var query = PhysicsRayQueryParameters3D.Create(from, to);
-		var result = spaceState.IntersectRay(query);
-
-		if (result.Count > 0)
-		{
-			Vector3 hitPos = (Vector3)result["position"];
-			GlobalPosition = new Vector3(GlobalPosition.X, hitPos.Y, GlobalPosition.Z);
-		}
+		GlobalPosition = new Vector3(GlobalPosition.X, WaterLevel, GlobalPosition.Z);
 	}
 
 	private void UpdateEmission(float dt)
@@ -187,7 +177,6 @@ public partial class WhirlwindEmitter : Node3D
 
 			float mass = body.Mass;
 
-			// 1 at the center, fades to 0 at the edge of InfluenceRadius
 			float edgeFalloff = Mathf.Clamp(1f - (r / InfluenceRadius), 0f, 1f);
 			edgeFalloff = Mathf.Pow(edgeFalloff, FalloffPower);
 
