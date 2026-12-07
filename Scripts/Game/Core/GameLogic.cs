@@ -46,7 +46,7 @@ public partial class GameLogic : Node
 		if (_missionEnded) return;
 		_missionEnded = true;
 
-		_missionTimeLabel.Text = $"Time: {_missionTime:F1}s";
+		_missionTimeLabel.Text = $"Mission Complete!\nTime: {_missionTime:F1}s";
 		_missionCompletePanel.Visible = true;
 		GetTree().Paused = true;
 	}

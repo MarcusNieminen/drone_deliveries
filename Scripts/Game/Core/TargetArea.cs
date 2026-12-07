@@ -10,13 +10,24 @@ public partial class TargetArea : Area3D
 	public override void _Ready()
 	{
 		_totalCrates = GetTree().GetNodesInGroup("crates").Count;
+		GD.Print($"TargetArea ready. Total crates found: {_totalCrates}");
 		BodyEntered += OnBodyEntered;
 	}
 
 	private void OnBodyEntered(Node3D body)
 	{
-		if (body is not Crate crate) return;
-		if (crate.IsDelivered) return;
+		GD.Print($"TargetArea detected body: {body.Name} ({body.GetType()})");
+
+		if (body is not Crate crate)
+		{
+			GD.Print("Not a Crate, ignoring.");
+			return;
+		}
+		if (crate.IsDelivered)
+		{
+			GD.Print($"{crate.Name} already delivered, ignoring.");
+			return;
+		}
 
 		crate.IsDelivered = true;
 		_deliveredCount++;

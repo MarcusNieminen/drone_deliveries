@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://ppfb1a2q41od"]
 
-[ext_resource type="Terrain3DMaterial" uid="uid://b6bmkbx2fd11s" path="res://Worlds/Terrains/new_terrain_3d_material.tres" id="1_w1dct"]
+[ext_resource type="Terrain3DMaterial" path="res://Worlds/Terrains/new_terrain_3d_material.tres" id="1_w1dct"]
 [ext_resource type="Terrain3DAssets" uid="uid://7fhpofdih82b" path="res://Worlds/Terrains/new_terrain_3d_assets.tres" id="2_l2r52"]
 [ext_resource type="Script" uid="uid://b25cxcj5mpd6u" path="res://Scripts/Player/DroneCamera.cs" id="3_l2r52"]
 [ext_resource type="Script" uid="uid://cnhvjwlqa38rj" path="res://Scripts/Player/DroneController.cs" id="3_mv5lc"]
@@ -147,14 +147,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120.64802, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.862766, 0)
 
 [node name="Crate" parent="." unique_id=1419091476 instance=ExtResource("13_jl8jv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.66631, 1.013824, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.87038, 1.0569117, -13.480362)
 
 [node name="Crate2" parent="." unique_id=1581999764 instance=ExtResource("13_jl8jv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.290161, 0.7182498, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.513271, 1.468718, -2.31223)
 mass = 10.0
 
 [node name="TargetArea" type="Area3D" parent="." unique_id=1675292829]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1659435, -64.80693)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.48056, 0.1659435, -180.21144)
+collision_mask = 2
 script = ExtResource("14_v7k02")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TargetArea" unique_id=40686521]

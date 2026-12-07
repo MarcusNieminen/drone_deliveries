@@ -5,16 +5,18 @@ public partial class RopeSystem : Node3D
 {
 	[Signal] public delegate void RopeBrokenEventHandler();
 
-	[Export] public float SpringConstant = 1000f;
-	[Export] public float RestLength = 1.0f;
-	[Export] public float MaxForce = 1500f;
+	[Export] public float SpringConstant = 700f;
+	[Export] public float RestLength = 0.3f;
+	[Export] public float MaxForce = 6000f;
 	[Export] public float RopeRadius = 0.06f;
 	[Export] public int RadialSegments = 8;
 	[Export] public int SamplesPerSegment = 6;
 	[Export] public float VertexMass = 1f;
-	[Export] public float VertexLinearDamp = 1.0f;
-	[Export] public float VertexAngularDamp = 1.0f;
+	[Export] public float VertexLinearDamp = 2.5f;
+	[Export] public float VertexAngularDamp = 2.5f;
 	[Export] public float MaxLinearVelocity = 10f;
+	[Export] public float MaxStretchMultiplier = 1.5f;
+	[Export] public float WaterLevel = -1.01f;
 
 	private List<RigidBody3D> vertices = new();
 	private bool[] _segmentBroken;
@@ -70,9 +72,20 @@ public partial class RopeSystem : Node3D
 		_maxAllowedLabel.Text = $"Limit: {MaxForce:N0} N";
 	}
 
+	private bool AnyCrateAttached()
+	{
+		foreach (Node node in GetTree().GetNodesInGroup("crates"))
+		{
+			if (node is Crate crate && crate.IsAttached)
+				return true;
+		}
+		return false;
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
 		float maxCurrentForce = 0f;
+		bool hasLoad = AnyCrateAttached();
 
 		for (int i = 0; i < vertices.Count - 1; i++)
 		{
@@ -86,24 +99,40 @@ public partial class RopeSystem : Node3D
 			if (currentLen == 0f) continue;
 			Vector3 dir = diff / currentLen;
 
+			if (!hasLoad)
+			{
+				float maxStretch = RestLength * MaxStretchMultiplier;
+				if (currentLen > maxStretch)
+				{
+					Vector3 clampedPos = a.GlobalPosition + dir * maxStretch;
+					b.GlobalPosition = clampedPos;
+
+					float velAlongDir = b.LinearVelocity.Dot(dir);
+					if (velAlongDir > 0)
+						b.LinearVelocity -= dir * velAlongDir;
+
+					currentLen = maxStretch;
+				}
+			}
+
 			float forceMag = SpringConstant * (currentLen - RestLength);
 			float absForce = Mathf.Abs(forceMag);
 
 			float clampedForceMag = Mathf.Clamp(forceMag, -5000f, 5000f);
 			float clampedAbs = Mathf.Abs(clampedForceMag);
 
-			if (clampedAbs > maxCurrentForce) maxCurrentForce = clampedAbs;
+			if (absForce > maxCurrentForce) maxCurrentForce = absForce;
 
 			Vector3 force = dir * clampedForceMag;
 			if (i > 0) a.ApplyCentralForce(force);
 			b.ApplyCentralForce(-force);
 
-			if (!_hasBroken && absForce > MaxForce)
+			if (!_hasBroken && hasLoad && absForce > MaxForce)
 				_overloadFrames[i]++;
 			else
 				_overloadFrames[i] = 0;
 
-			if (!_hasBroken && _overloadFrames[i] >= 5)
+			if (!_hasBroken && _overloadFrames[i] >= 20)
 			{
 				_segmentBroken[i] = true;
 				_hasBroken = true;
@@ -118,6 +147,24 @@ public partial class RopeSystem : Node3D
 			if (v.Freeze) continue;
 			if (v.LinearVelocity.Length() > MaxLinearVelocity)
 				v.LinearVelocity = v.LinearVelocity.Normalized() * MaxLinearVelocity;
+		}
+
+		if (!_hasBroken)
+		{
+			for (int i = 0; i < vertices.Count; i++)
+			{
+				if (vertices[i].GlobalPosition.Y <= WaterLevel)
+				{
+					_hasBroken = true;
+					_breakIndex = Mathf.Max(0, i - 1);
+					if (_breakIndex < _segmentBroken.Length)
+						_segmentBroken[_breakIndex] = true;
+
+					GD.Print($"Rope touched water at vertex {i}! Rope breaks.");
+					EmitSignal(SignalName.RopeBroken);
+					break;
+				}
+			}
 		}
 
 		UpdateUI(maxCurrentForce);
