@@ -5,7 +5,7 @@ public partial class RopeSystem : Node3D
 {
 	[Signal] public delegate void RopeBrokenEventHandler();
 
-	[Export] public float SpringConstant = 1700f;
+	[Export] public float SpringConstant = 1900f;
 	[Export] public float RestLength = 0.3f;
 	[Export] public float MaxForce = 6000f;
 	[Export] public float RopeRadius = 0.06f;
@@ -149,22 +149,14 @@ public partial class RopeSystem : Node3D
 				v.LinearVelocity = v.LinearVelocity.Normalized() * MaxLinearVelocity;
 		}
 
-		if (!_hasBroken)
+		if (!_hasBroken && vertices[0].GlobalPosition.Y <= WaterLevel)
 		{
-			for (int i = 0; i < vertices.Count; i++)
-			{
-				if (vertices[i].GlobalPosition.Y <= WaterLevel)
-				{
-					_hasBroken = true;
-					_breakIndex = Mathf.Max(0, i - 1);
-					if (_breakIndex < _segmentBroken.Length)
-						_segmentBroken[_breakIndex] = true;
+			_hasBroken = true;
+			_breakIndex = 0;
+			_segmentBroken[0] = true;
 
-					GD.Print($"Rope touched water at vertex {i}! Rope breaks.");
-					EmitSignal(SignalName.RopeBroken);
-					break;
-				}
-			}
+			GD.Print("Drone touched water! Rope breaks.");
+			EmitSignal(SignalName.RopeBroken);
 		}
 
 		UpdateUI(maxCurrentForce);

@@ -20,15 +20,15 @@ public partial class Crate : RigidBody3D
 		{
 			case WeightClass.Light:
 				Mass = 10f;
-				SetupVisual(new Color(0.2f, 0.8f, 0.2f)); // green
+				SetupVisual(new Color(0.6f, 1.0f, 0.6f)); // light green
 				break;
 			case WeightClass.Medium:
 				Mass = 50f;
-				SetupVisual(new Color(0.9f, 0.7f, 0.1f)); // yellow
+				SetupVisual(new Color(1.0f, 0.9f, 0.5f)); // light yellow
 				break;
 			case WeightClass.Heavy:
 				Mass = 100f;
-				SetupVisual(new Color(0.8f, 0.1f, 0.1f)); // red
+				SetupVisual(new Color(1.0f, 0.6f, 0.6f)); // light red
 				break;
 		}
 	}
