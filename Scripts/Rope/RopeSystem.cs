@@ -5,7 +5,7 @@ public partial class RopeSystem : Node3D
 {
 	[Signal] public delegate void RopeBrokenEventHandler();
 
-	[Export] public float SpringConstant = 700f;
+	[Export] public float SpringConstant = 1700f;
 	[Export] public float RestLength = 0.3f;
 	[Export] public float MaxForce = 6000f;
 	[Export] public float RopeRadius = 0.06f;
