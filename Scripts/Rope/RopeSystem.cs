@@ -7,7 +7,7 @@ public partial class RopeSystem : Node3D
 
 	[Export] public float SpringConstant = 1900f;
 	[Export] public float RestLength = 0.3f;
-	[Export] public float MaxForce = 6000f;
+	[Export] public float MaxForce = 3500f;
 	[Export] public float RopeRadius = 0.06f;
 	[Export] public int RadialSegments = 8;
 	[Export] public int SamplesPerSegment = 6;

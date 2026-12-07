@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://ppfb1a2q41od"]
 
-[ext_resource type="Terrain3DMaterial" path="res://Worlds/Terrains/new_terrain_3d_material.tres" id="1_w1dct"]
+[ext_resource type="Terrain3DMaterial" uid="uid://b6bmkbx2fd11s" path="res://Worlds/Terrains/new_terrain_3d_material.tres" id="1_w1dct"]
 [ext_resource type="Terrain3DAssets" uid="uid://7fhpofdih82b" path="res://Worlds/Terrains/new_terrain_3d_assets.tres" id="2_l2r52"]
 [ext_resource type="Script" uid="uid://b25cxcj5mpd6u" path="res://Scripts/Player/DroneCamera.cs" id="3_l2r52"]
 [ext_resource type="Script" uid="uid://cnhvjwlqa38rj" path="res://Scripts/Player/DroneController.cs" id="3_mv5lc"]
