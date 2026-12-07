@@ -11,6 +11,8 @@ public partial class Crate : RigidBody3D
 
 	public override void _Ready()
 	{
+		AddToGroup("crates");
+
 		switch (Weight)
 		{
 			case WeightClass.Light:

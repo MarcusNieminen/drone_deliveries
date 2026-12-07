@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public partial class RopeSystem : Node3D
 {
+	[Signal] public delegate void RopeBrokenEventHandler();
+
 	[Export] public float SpringConstant = 1000f;
 	[Export] public float RestLength = 1.0f;
 	[Export] public float MaxForce = 1500f;
@@ -107,6 +109,7 @@ public partial class RopeSystem : Node3D
 				_hasBroken = true;
 				_breakIndex = i;
 				GD.Print($"Segment {i} broke! Force was {absForce:F1} N (limit {MaxForce:F1} N)");
+				EmitSignal(SignalName.RopeBroken);
 			}
 		}
 
