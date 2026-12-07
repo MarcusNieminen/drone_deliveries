@@ -7,15 +7,16 @@ public partial class RopeSystem : Node3D
 
 	[Export] public float SpringConstant = 1900f;
 	[Export] public float RestLength = 0.3f;
-	[Export] public float MaxForce = 3500f;
-	[Export] public float RopeRadius = 0.06f;
+	[Export] public float MaxForce = 800f;
+	[Export] public float RopeRadius = 0.03f;
 	[Export] public int RadialSegments = 8;
 	[Export] public int SamplesPerSegment = 6;
 	[Export] public float VertexMass = 1f;
+	[Export] public float VertexGravityScale = 0.3f;
 	[Export] public float VertexLinearDamp = 2.5f;
 	[Export] public float VertexAngularDamp = 2.5f;
 	[Export] public float MaxLinearVelocity = 10f;
-	[Export] public float MaxStretchMultiplier = 1.5f;
+	[Export] public float MaxStretchMultiplier = 1.1f;
 	[Export] public float WaterLevel = -1.01f;
 
 	private List<RigidBody3D> vertices = new();
@@ -45,6 +46,7 @@ public partial class RopeSystem : Node3D
 		for (int i = 1; i < vertices.Count; i++)
 		{
 			vertices[i].Mass = VertexMass;
+			vertices[i].GravityScale = VertexGravityScale;
 			vertices[i].LinearDamp = VertexLinearDamp;
 			vertices[i].AngularDamp = VertexAngularDamp;
 			vertices[i].PhysicsMaterialOverride = ropePhysMat;
@@ -85,7 +87,6 @@ public partial class RopeSystem : Node3D
 	public override void _PhysicsProcess(double delta)
 	{
 		float maxCurrentForce = 0f;
-		bool hasLoad = AnyCrateAttached();
 
 		for (int i = 0; i < vertices.Count - 1; i++)
 		{
@@ -99,35 +100,39 @@ public partial class RopeSystem : Node3D
 			if (currentLen == 0f) continue;
 			Vector3 dir = diff / currentLen;
 
-			if (!hasLoad)
+			// Inextensibility — always on. This used to be gated on having no
+			// crate attached, which turned the rope into a bungee under load.
+			float constraintForce = 0f;
+			float maxStretch = RestLength * MaxStretchMultiplier;
+			if (currentLen > maxStretch)
 			{
-				float maxStretch = RestLength * MaxStretchMultiplier;
-				if (currentLen > maxStretch)
+				b.GlobalPosition = a.GlobalPosition + dir * maxStretch;
+
+				float velAlongDir = b.LinearVelocity.Dot(dir);
+				if (velAlongDir > 0f)
 				{
-					Vector3 clampedPos = a.GlobalPosition + dir * maxStretch;
-					b.GlobalPosition = clampedPos;
-
-					float velAlongDir = b.LinearVelocity.Dot(dir);
-					if (velAlongDir > 0)
-						b.LinearVelocity -= dir * velAlongDir;
-
-					currentLen = maxStretch;
+					b.LinearVelocity -= dir * velAlongDir;
+					// the cancelled velocity is an impulse; impulse / dt is the
+					// force the constraint had to supply to hold the rope together
+					constraintForce = b.Mass * velAlongDir / (float)delta;
 				}
+
+				currentLen = maxStretch;
 			}
 
-			float forceMag = SpringConstant * (currentLen - RestLength);
-			float absForce = Mathf.Abs(forceMag);
+			// a rope pulls but cannot push
+			float springForce = Mathf.Max(0f, SpringConstant * (currentLen - RestLength));
 
-			float clampedForceMag = Mathf.Clamp(forceMag, -5000f, 5000f);
-			float clampedAbs = Mathf.Abs(clampedForceMag);
+			// real tension: the elastic part plus whatever the constraint carried
+			float absForce = springForce + constraintForce;
 
 			if (absForce > maxCurrentForce) maxCurrentForce = absForce;
 
-			Vector3 force = dir * clampedForceMag;
+			Vector3 force = dir * Mathf.Min(springForce, 5000f);
 			if (i > 0) a.ApplyCentralForce(force);
 			b.ApplyCentralForce(-force);
 
-			if (!_hasBroken && hasLoad && absForce > MaxForce)
+			if (!_hasBroken && absForce > MaxForce)
 				_overloadFrames[i]++;
 			else
 				_overloadFrames[i] = 0;
