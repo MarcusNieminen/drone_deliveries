@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://brw1lgywbqjed"]
+
+[ext_resource type="PackedScene" uid="uid://m1saro6p80gp" path="res://Assets/Character/Drone/Drone_Prop.glb" id="1_fcs5x"]
+
+[node name="Drone_Prop" unique_id=2011088867 instance=ExtResource("1_fcs5x")]

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://508vag3fueyp"]
+
+[ext_resource type="Script" uid="uid://cnhvjwlqa38rj" path="res://Scripts/Player/DroneController.cs" id="1_tcq4a"]
+[ext_resource type="PackedScene" uid="uid://b6d3aj8i5ddkk" path="res://Presets/Character/Drone/drone_body.tscn" id="2_1bj1w"]
+[ext_resource type="Script" uid="uid://djsoqr05ncbr3" path="res://Scripts/Player/PropellerController.cs" id="3_1bj1w"]
+[ext_resource type="PackedScene" uid="uid://brw1lgywbqjed" path="res://Presets/Character/Drone/drone_prop.tscn" id="4_m0o1a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m0o1a"]
+size = Vector3(1, 0.15298462, 1)
+
+[node name="Drone (RigidBody3D)" type="RigidBody3D" unique_id=2467741]
+script = ExtResource("1_tcq4a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=825554757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0006866455, -0.0023040771, 0.0016479492)
+shape = SubResource("BoxShape3D_m0o1a")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=345099357]
+
+[node name="Drone_Body" parent="Node3D" unique_id=393054911 instance=ExtResource("2_1bj1w")]
+
+[node name="Propellers" type="Node3D" parent="Node3D" unique_id=1150304124]
+script = ExtResource("3_1bj1w")
+PropellerScene = ExtResource("4_m0o1a")
+
+[node name="FR" type="Marker3D" parent="Node3D/Propellers" unique_id=1972334898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.15, -0.45)
+
+[node name="FL" type="Marker3D" parent="Node3D/Propellers" unique_id=1214875608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.15, -0.45)
+
+[node name="RR" type="Marker3D" parent="Node3D/Propellers" unique_id=1770663599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.15, 0.45)
+
+[node name="RL" type="Marker3D" parent="Node3D/Propellers" unique_id=1113351364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.15, 0.45)
+
+[node name="RopeAttach" type="Marker3D" parent="." unique_id=360500939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11185969, 0)

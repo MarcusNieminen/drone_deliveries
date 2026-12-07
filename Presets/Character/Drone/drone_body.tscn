@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b6d3aj8i5ddkk"]
+
+[ext_resource type="PackedScene" uid="uid://bg20omj3o2hck" path="res://Assets/Character/Drone/Drone_Body.glb" id="1_x8dk3"]
+
+[node name="Drone_Body" unique_id=393054911 instance=ExtResource("1_x8dk3")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
