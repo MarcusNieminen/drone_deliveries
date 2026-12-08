@@ -13,9 +13,9 @@ public partial class RopeSystem : Node3D
 	[Export] public int SamplesPerSegment = 6;
 	[Export] public float VertexMass = 1f;
 	[Export] public float VertexGravityScale = 0.3f;
-	[Export] public float VertexLinearDamp = 2.5f;
-	[Export] public float VertexAngularDamp = 2.5f;
-	[Export] public float MaxLinearVelocity = 10f;
+	[Export] public float VertexLinearDamp = 1f;
+	[Export] public float VertexAngularDamp = 1f;
+	[Export] public float MaxLinearVelocity = 40f;
 	[Export] public float MaxStretchMultiplier = 1.1f;
 	[Export] public float WaterLevel = -1.01f;
 

@@ -110,6 +110,7 @@ mesh = SubResource("SphereMesh_0i0xc")
 [node name="Magnet" type="Area3D" parent="Vertex_9" unique_id=719519340]
 collision_mask = 2
 script = ExtResource("2_pjnml")
+AnchorMassKg = 100.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Vertex_9/Magnet" unique_id=1542333715]
 shape = SubResource("SphereShape3D_cjm1f")
